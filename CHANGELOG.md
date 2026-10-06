@@ -2,6 +2,8 @@
 
 ## Development
 
+- Update [LOR Units vocabulary](https://berlin.github.io/lod-vocabulary/lorunits/) with [unit:lorRef](https://berlin.github.io/lod-vocabulary/lorunits/lorRef) -> https://github.com/berlin/lod-vocabulary/blob/main/data/lorunits/CHANGELOG.md#011
+
 ## [0.1.4](https://github.com/berlin/lod-vocabulary/releases/tag/0.1.4)
 
 _(2026-07-01)_

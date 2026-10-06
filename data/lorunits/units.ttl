@@ -24,9 +24,9 @@ unit: a owl:Ontology ;
     demographic and social developments. The vocabulary was originally part of the LOR dataset (https://berlinonline.github.io/lod-berlin-lor/)."""@en ;
     void:feature swformats:Turtle ;
     dcterms:created "2023-03-28"^^xsd:date ;
-    dcterms:modified "2025-11-17"^^xsd:date ;
+    dcterms:modified "2026-10-06"^^xsd:date ;
     dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
-    owl:versionInfo "0.1.0" ;
+    owl:versionInfo "0.1.1" ;
     blnal:changelog <https://github.com/berlin/lod-vocabulary/blob/main/data/lorunits/CHANGELOG.md> ;
     void:dataDump <https://raw.githubusercontent.com/berlin/lod-vocabulary/main/data/lorunits/units.ttl> ;
     rdfs:seeAlso <https://raw.githubusercontent.com/berlin/lod-vocabulary/refs/heads/main/data/lorunits/stats.ttl> ;
@@ -94,4 +94,14 @@ unit:lorCode a owl:DatatypeProperty ;
     rdfs:domain unit:LOR_Unit ;
     rdfs:range xsd:string ;
     rdfs:subPropertyOf schema:identifier ;
+.
+
+unit:lorRef a owl:ObjectProperty ;
+    rdfs:subPropertyOf dcterms:spatial ;
+    rdfs:label "LOR-Bezug"@de ;
+    rdfs:label "LOR reference"@en ;
+    rdfs:comment "Referenz zu einer LOR-Einheit"@de ;
+    rdfs:comment "Reference to an LOR unit"@en ;
+    rdfs:range unit:LOR_Unit ;
+    rdfs:isDefinedBy unit: ;
 .

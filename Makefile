@@ -5,6 +5,8 @@ generate: data/temp/all.nt
 generate+serve_locally: data/temp/all.nt
 	python bin/generate.py --site_url http://localhost:8000 --serve
 
+build_rdf: data/temp/all.nt
+
 data/berorgs/stats.ttl: data/berorgs/berorgs.ttl
 	@echo "generating VOID statistics for Berorgs vocab from $^..."
 	@echo "writing to $@ ..."
