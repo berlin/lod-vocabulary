@@ -2,8 +2,6 @@
 
 This repository is the home for various vocabularies for linked open data published by the public administration of Berlin.
 
-The data was created and is maintained by hand and was published as Linked Open Data using the [LOD Site Generator](https://github.com/berlinonline/lod-sg) repository as a template.
-
 The vocabularies contained in this repository are:
 
 * [Berlin Public Organisation Vocabulary](https://berlin.github.io/lod-vocabulary/berorgs/)
