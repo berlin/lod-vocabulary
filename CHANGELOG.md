@@ -2,6 +2,8 @@
 
 ## Development
 
+- Add new [Crime Vocabulary](https://berlin.github.io/lod-vocabulary/crimevoc/).
+
 ## [0.1.5](https://github.com/berlin/lod-vocabulary/releases/tag/0.1.5)
 
 _(2026-10-06)_

@@ -1,5 +1,6 @@
 @prefix berorgs: <https://berlin.github.io/lod-vocabulary/berorgs/> .
 @prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix crimevoc: <https://berlin.github.io/lod-vocabulary/crimevoc/> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lodvocab: <https://berlin.github.io/lod-vocabulary/> .
@@ -17,7 +18,7 @@ lodvocab: a void:Dataset ;
     dcterms:modified "2026-10-06"^^xsd:date ;
     dcterms:title "Berliner LOD-Vokabulare"@de,
         "Berlin LOD vocabularies"@en ;
-    void:vocabulary berorgs: , blnal: , lorunits: ;
+    void:vocabulary berorgs: , blnal: , crimevoc: , lorunits: ;
     blnal:changelog <https://github.com/berlin/lod-vocabulary/blob/main/CHANGELOG.md> ;
     foaf:homepage <https://github.com/berlin/lod-vocabulary> ;
 .

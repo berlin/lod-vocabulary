@@ -7,9 +7,12 @@ material/
 
 assets/berlin.lod.basetheme
 assets/berlin.lod.vocabtheme
+assets/berlin.lod.skostheme
 config/berlin.lod.basetheme
 config/berlin.lod.vocabtheme
+config/berlin.lod.skostheme
 templates/berlin.lod.basetheme
 templates/berlin.lod.vocabtheme
+templates/berlin.lod.skostheme
 
 .DS_Store

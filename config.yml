@@ -18,6 +18,7 @@ output_path: '_site/'
 prefixes:
   berorgs: https://berlin.github.io/lod-vocabulary/berorgs/
   blnal: https://berlin.github.io/lod-vocabulary/blnal/
+  crimevoc: https://berlin.github.io/lod-vocabulary/crimevoc/
   dct: http://purl.org/dc/terms/
   dcat: http://www.w3.org/ns/dcat#
   eli: http://data.europa.eu/eli/ontology#
@@ -54,9 +55,12 @@ class_template_mappings:
   "owl:AnnotationProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
   "owl:DatatypeProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
   "owl:ObjectProperty": "berlin.lod.vocabtheme/voc_property.html.jinja"
+  "skos:ConceptScheme": "berlin.lod.skostheme/concept_scheme.html.jinja"
+  "skos:Concept": "berlin.lod.skostheme/concept.html.jinja"
   "org:Role": "role.html.jinja"
   "eli:LegalResource": "law.html.jinja"
 
 themes:
   - berlin.lod.basetheme
+  - berlin.lod.skostheme
   - berlin.lod.vocabtheme

@@ -1,0 +1,169 @@
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix schema: <https://schema.org/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix eli: <http://data.europa.eu/eli/ontology#> .
+@prefix mdrnal: <http://publications.europa.eu/resource/authority/language/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix blnal: <https://berlin.github.io/lod-vocabulary/blnal/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix swformats: <https://www.w3.org/ns/formats/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix crimevoc: <https://berlin.github.io/lod-vocabulary/crimevoc/> .
+
+crimevoc: a owl:Ontology ;
+    rdfs:label "Kriminalitäts-Vokabular"@de ;
+    rdfs:label "Crime Vocabulary"@en ;
+    rdfs:comment """Ein einfaches Vokabular mit Terminologie, um verschiedene Datensätze der Berliner Kriminalitätsstatistik zu modellieren."""@de ;
+    rdfs:comment """A simple vocabulary with terminology to model various datasets belonging that are part of Berlin's crime statistics."""@en ;
+    void:dataDump <https://raw.githubusercontent.com/berlin/lod-vocabulary/main/data/crimevoc/crimevoc.ttl> ;
+    void:feature swformats:Turtle ;
+    dcterms:created "2026-12-01"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    owl:versionInfo "0.0.1" ;
+    blnal:changelog <https://github.com/berlin/lod-vocabulary/blob/main/data/crimevoc/CHANGELOG.md> ;
+    rdfs:seeAlso <https://raw.githubusercontent.com/berlin/lod-vocabulary/refs/heads/main/data/crimevoc/stats.ttl> ;
+.
+
+# Vocabulary Terms
+
+crimevoc:hasAmountOfDamage a owl:DatatypeProperty ;
+    rdfs:label "Amount of Damage"@en ;
+    rdfs:label "Schadenshöhe"@de ;
+    rdfs:range xsd:integer ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:wasAttempted a owl:DatatypeProperty ;
+    rdfs:label "Attempted"@en ;
+    rdfs:label "Versuch"@de ;
+    rdfs:comment """Models the event disaggregation \"At – Attempted/completed\" of ICCS.
+    \"true\": \"attempted", \"false\": \"completed\", not present: \"undefined\".
+    """@en ;
+    rdfs:comment """Bildet den \"At – Attempted/completed\"-Modifier der ICCS ab.
+    \"true\": \"attempted", \"false\": \"completed\", not present: \"undefined\".
+    """@de ;
+    rdfs:range xsd:boolean ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:hasCrimeType a owl:ObjectProperty ;
+    rdfs:label "crime type"@en ;
+    rdfs:label "Art der Straftat"@de ;
+    rdfs:range skos:Concept ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+## Crime Types
+
+crimevoc:crimeTypes a skos:ConceptScheme ;
+    rdfs:label "crime types"@en ;
+    rdfs:label "Arten von Straftaten"@de ;
+    rdfs:comment """SKOS-Repräsentation des PKS Straftatenkatalogs (Quelle: Bundeskriminalamt, PKS 2025 – Straftatenkatalog).
+    Der Katalog ist momentan nur auszugsweise nach SKOS übersetzt, um die aktuellen Berliner Use-Cases abzudecken
+    (Fahrraddiebstahl und Diebstahl an/aus KfZ). Mittelfristig sollte der gesamte Katalog übersetzt und als
+    selbstständiger Datensatz veröffentlicht werden.
+    """@de ;
+    skos:hasTopConcept crimevoc:pks_xxxxxx ;
+    rdfs:seeAlso <https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/PKS2025/pks2025_node.html> ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_xxxxxx a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "crime"@en ;
+    skos:prefLabel "Straftat"@de ;
+    skos:notation "******"^^crimevoc:PKSKey ;
+    skos:narrower
+        crimevoc:pks_3xxx00 ,
+        crimevoc:pks_4xxx00 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_3xxx00 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Diebstahl ohne erschwerende Umstände"@de ;
+    skos:definition "Diebstahl ohne erschwerende Umstände §§ 242, 247, 248a-c StGB"@de ;
+    skos:notation "3***00"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_xxxxxx ;
+    skos:narrower
+        crimevoc:pks_3xx300, crimevoc:pks_350x00 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_3xx300 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Einfacher Diebstahl von Fahrrädern"@de ;
+    skos:definition "Einfacher Diebstahl von Fahrrädern einschl. unbefugte Ingebrauchnahme"@de ;
+    skos:notation "3**300"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_3xxx00 ;
+    skos:narrower crimevoc:pks_340300 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_340300 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Einfacher Diebstahl in/aus Boden-, Kellerräumen und Waschküchen von Fahrrädern"@de ;
+    skos:notation "340300"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_3xx300 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_350x00 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Einfacher Diebstahl an/aus Kraftfahrzeugen"@de ;
+    skos:notation "350*00"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_3xxx00 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_4xxx00 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Diebstahl unter erschwerenden Umständen"@de ;
+    skos:definition "Diebstahl unter erschwerenden Umständen §§ 243-244a StGB"@de ;
+    skos:notation "4***00"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_xxxxxx ;
+    skos:narrower crimevoc:pks_4xx300, crimevoc:pks_450x00 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_4xx300 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Schwerer Diebstahl von Fahrrädern"@de ;
+    skos:notation "4**300"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_4xxx00 ;
+    skos:narrower crimevoc:pks_440300 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_440300 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Schwerer Diebstahl insgesamt in/aus Boden-, Kellerräumen, Waschküchen von Fahrrädern"@de ;
+    skos:notation "440300"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_4xx300 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:pks_450x00 a skos:Concept ;
+    skos:inScheme crimevoc:crimeTypes ;
+    skos:prefLabel "Schwerer Diebstahl an/aus Kraftfahrzeugen"@de ;
+    skos:notation "450*00"^^crimevoc:PKSKey ;
+    skos:broader crimevoc:pks_4xxx00 ;
+    rdfs:isDefinedBy crimevoc: ;
+.
+
+crimevoc:PKSKey a rdfs:Datatype ;
+    rdfs:label "PKS-Schlüssel"@de ;
+    rdfs:label "PKS key"@en ;
+    rdfs:comment """Der Straftatenschlüssel aus dem Straftatenkatalog 2025 der Polizeilichen
+    Kriminalstatistik (PKS) der Bundesrepublik Deutschland. Der Schlüssel besteht aus 6 Ziffern und ist hierarchisch gegliedert."""@de ;
+    schema:url <https://www.bka.de/DE/AktuelleInformationen/StatistikenLagebilder/PolizeilicheKriminalstatistik/pks_node.html> ;
+    # why do I say exact match here? Q100793224 is the PKS, not the PKS key
+    # skos:exactMatch wd:Q100793224 ;
+    rdfs:isDefinedBy crimevoc: ;
+.

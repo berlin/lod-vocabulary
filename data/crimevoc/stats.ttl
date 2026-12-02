@@ -1,0 +1,21 @@
+@prefix crimevoc: <https://berlin.github.io/lod-vocabulary/crimevoc/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix void: <http://rdfs.org/ns/void#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+crimevoc: void:classPartition [ void:class owl:ObjectProperty ;
+            void:entities 1 ],
+        [ void:class owl:Ontology ;
+            void:entities 1 ],
+        [ void:class rdfs:Datatype ;
+            void:entities 1 ],
+        [ void:class owl:DatatypeProperty ;
+            void:entities 2 ],
+        [ void:class skos:Concept ;
+            void:entities 9 ],
+        [ void:class skos:ConceptScheme ;
+            void:entities 1 ] .
+
+
