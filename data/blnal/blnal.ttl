@@ -31,6 +31,37 @@ blnal: a owl:Ontology ;
 
 # Vocabulary Terms
 
+## Classes
+
+blnal:ImprintPage
+    a owl:Class ;
+    rdfs:subClassOf schema:WebPage ;
+    rdfs:label "Impressum"@de ;
+    rdfs:label "Imprint"@en ;
+    rdfs:comment "Die Impressums-Webseite einer Website"@de ;
+    rdfs:comment "A web page that shows the imprint for a site."@en ;
+    rdfs:isDefinedBy blnal: ;
+.
+
+blnal:Event a owl:Class ;
+    rdfs:label "Event"@en ;
+    rdfs:label "Ereignis"@de ;
+    rdfs:comment """Any kind of event in time with a beginning and an end.
+    Beginning and end can be know or unknown. If known, either only the date
+    or date and time are known. For this reason, date and time are modelled
+    separately as `has(Start|End)Date` and `has(Start|End)Time`. This way,
+    the modelling is consistent in both cases."""@en ;
+    rdfs:comment """Jede Art von Ereignis, das einen Anfang und ein Ende hat.
+    Anfang und/oder Ende können bekannt oder unbekannt sein. Wenn bekannt, kann
+    entweder nur das Datum oder Datum und Zeitpunkt bekannt sein. Aus diesem
+    Grund sind Datum und Zeipunkt getrennt voneinander modelliert, als
+    `has(Start|End)Date` and `has(Start|End)Time`. Auf diese Weise ist die
+    Modellierung für beide Fälle konsistent."""@de ;
+    rdfs:isDefinedBy blnal: ;
+.
+
+## Properties
+
 blnal:acronym a owl:AnnotationProperty ;
     rdfs:label "Acronym"@en ;
     rdfs:label "Acronym"@de ;
@@ -80,15 +111,38 @@ blnal:changelog a owl:ObjectProperty;
     rdfs:isDefinedBy blnal: ;
 .
 
-blnal:ImprintPage
-    a rdfs:Class ;
-    rdfs:subClassOf schema:WebPage ;
-    rdfs:label "Impressum"@de ;
-    rdfs:label "Imprint"@en ;
-    rdfs:comment "Die Impressums-Webseite einer Website"@de ;
-    rdfs:comment "A web page that shows the imprint for a site."@en ;
+blnal:hasStartDate a owl:DatatypeProperty ;
+    rdfs:label "start date"@en ;
+    rdfs:label "Anfangsdatum"@de ;
+    rdfs:domain blnal:Event ;
+    rdfs:range xsd:date ;
     rdfs:isDefinedBy blnal: ;
 .
+
+blnal:hasStartTime a owl:DatatypeProperty ;
+    rdfs:label "start time"@en ;
+    rdfs:label "Anfangszeitpunkt"@de ;
+    rdfs:domain blnal:Event ;
+    rdfs:range xsd:time ;
+    rdfs:isDefinedBy blnal: ;
+.
+
+blnal:hasEndDate a owl:DatatypeProperty ;
+    rdfs:label "end date"@en ;
+    rdfs:label "Enddatum"@de ;
+    rdfs:domain blnal:Event ;
+    rdfs:range xsd:date ;
+    rdfs:isDefinedBy blnal: ;
+.
+
+blnal:hasEndTime a owl:DatatypeProperty ;
+    rdfs:label "end time"@en ;
+    rdfs:label "Endzeitpunkt"@de ;
+    rdfs:domain blnal:Event ;
+    rdfs:range xsd:time ;
+    rdfs:isDefinedBy blnal: ;
+.
+
 
 # EGovG Bln als eli:LegalResource
 
