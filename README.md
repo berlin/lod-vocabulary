@@ -6,7 +6,8 @@ The vocabularies contained in this repository are:
 
 * [Berlin Public Organisation Vocabulary](https://berlin.github.io/lod-vocabulary/berorgs/)
 * ['Berliner Allerlei'-Vokabular](https://berlin.github.io/lod-vocabulary/blnal/)
-* [LOR-Einheiten-Vokabular](https://berlin.github.io/lod-vocabulary/lorunits/)
+* [LOR Unit Vocabulary](https://berlin.github.io/lod-vocabulary/lorunits/)
+* [Crime Vocabulary](https://berlin.github.io/lod-vocabulary/crimevoc/)
 
 
 **[Start browsing the data!](https://berlin.github.io/lod-vocabulary/)**
