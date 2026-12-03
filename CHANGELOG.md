@@ -2,7 +2,12 @@
 
 ## Development
 
+## [0.1.6](https://github.com/berlin/lod-vocabulary/releases/tag/0.1.6)
+
+_(2026-12-03)_
+
 - Add new [Crime Vocabulary](https://berlin.github.io/lod-vocabulary/crimevoc/).
+- Adjust custom ontology template to show concept schemes as a separate list and don't list concepts at all (they have been moved to the concept scheme page).
 
 ## [0.1.5](https://github.com/berlin/lod-vocabulary/releases/tag/0.1.5)
 
