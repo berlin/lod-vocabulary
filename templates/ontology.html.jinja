@@ -15,6 +15,8 @@
     FILTER(!sameTerm(?type, owl:ObjectProperty))
     FILTER(!sameTerm(?type, owl:DatatypeProperty))
     FILTER(!sameTerm(?type, owl:AnnotationProperty))
+    FILTER(!sameTerm(?type, skos:ConceptScheme))
+    FILTER(!sameTerm(?type, skos:Concept))
     FILTER(!sameTerm(?type, org:Role))
     } ORDER BY ?type ?term
   '''
@@ -27,9 +29,7 @@
   {% endif %}
 {% endblock other_list %}
 
-{% block term_lists %}
-
-  {{ super() }}
+{% block additional_lists %}
 
   {% block role_list %}
     {% set role_query = '''
@@ -49,4 +49,22 @@
     {% endif %}
   {% endblock role_list %}
 
-{% endblock term_lists %}
+  {% block concept_scheme_list %}
+    {% set query = '''
+    SELECT ?scheme
+    WHERE {
+      ?scheme
+        rdfs:isDefinedBy ?resourceUri ;
+        a skos:ConceptScheme ;
+      .
+    } ORDER BY ?scheme
+    ''' %}
+    {% set results = node | sparql_query(query) %}
+    {% if results %}
+      <div class="col-lg-4">
+        {{ voc_helper.term_list(results, title="Concept Schemes", description="Welche Concept Schemes werden in diesem Vokabular definiert?", term_var='scheme', title_languages=['de'])}}
+      </div>
+    {% endif %}
+  {% endblock concept_scheme_list %}
+
+{% endblock additional_lists %}
